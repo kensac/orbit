@@ -47,9 +47,9 @@ RUN install -d -m 0755 /etc/apt/keyrings \
 
 # yq, the release binary for this architecture, checked against its sha256.
 # renovate: datasource=github-release-attachments depName=mikefarah/yq
-ARG YQ_VERSION_AMD64=v4.54.3 YQ_SHA256_AMD64=129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973
+ARG YQ_VERSION_AMD64=v4.55.1 YQ_SHA256_AMD64=6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9
 # renovate: datasource=github-release-attachments depName=mikefarah/yq
-ARG YQ_VERSION_ARM64=v4.54.3 YQ_SHA256_ARM64=89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67
+ARG YQ_VERSION_ARM64=v4.55.1 YQ_SHA256_ARM64=69d0349df0e6b6bcedc7261d4672c09169505fbbbce277e4a20dcec8ee7580e9
 RUN case "${TARGETARCH}" in \
         amd64) v="${YQ_VERSION_AMD64}" sum="${YQ_SHA256_AMD64}" ;; \
         arm64) v="${YQ_VERSION_ARM64}" sum="${YQ_SHA256_ARM64}" ;; \
