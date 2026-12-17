@@ -1,7 +1,7 @@
 # The Go stage runs on the build machine's own architecture and
 # cross-compiles: under QEMU an arm64 compile of this module took over 20
 # minutes. Only the final stage is per-platform.
-FROM --platform=$BUILDPLATFORM golang:1.26.10-trixie@sha256:a050dcceee6eb9bf110151662dfac7662f3bec40927c7dee48731e3d92083d42 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS build
 ARG TARGETOS TARGETARCH
 
 WORKDIR /src
@@ -15,7 +15,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldfl
 
 # Node is the runtime the agent CLIs need (Codex is a Node launcher; Claude
 # Code's npm package installs a native binary through a postinstall script).
-FROM node:24.22.2-trixie-slim@sha256:54f84b4cf8432b21aaffd5d3ce8d41e12cea0d10d33c09d2f3c9879d49d6b446
+FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
 
 # git is the build runner's: orbit clones, commits and pushes a ticket's
 # branch itself (internal/build), with the token in git's environment only.
