@@ -8,7 +8,7 @@
 # `make check` inside a sandbox uses the toolchain CI does.
 FROM golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS go
 
-FROM node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git make ripgrep \
     && apt-get clean && rm -rf /var/lib/apt/lists/*

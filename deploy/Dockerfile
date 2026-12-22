@@ -15,7 +15,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldfl
 
 # Node is the runtime the agent CLIs need (Codex is a Node launcher; Claude
 # Code's npm package installs a native binary through a postinstall script).
-FROM node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 
 # git is the build runner's: orbit clones, commits and pushes a ticket's
 # branch itself (internal/build), with the token in git's environment only.
